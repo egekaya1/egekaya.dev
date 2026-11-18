@@ -27,6 +27,7 @@ export const interests = [
 ]
 
 export const news = [
+  { date: "Nov 2026", text: "My first paper is out on arXiv: Is 4-Bit Quantization More Than Noise to a Chat Model's Safety Behaviour?", href: "https://arxiv.org/abs/2611.22186" },
   { date: "Nov 2026", text: "Upcoming: stakeholder workshop on explainable cancer-care chatbots at the BC Cancer Summit (19 Nov)." },
   { date: "Sep 2026", text: "Started my M.Sc. at UBC, supervised by Prof. Cristina Conati and working with Dr. John-Jose Nunez." },
   { date: "Sep 2026", text: "Graduated from Politecnico di Torino with a B.Sc. in Computer Engineering (101/110)." },
@@ -39,9 +40,22 @@ export type ResearchItem = {
   period: string
   collaborators?: string
   summary: string
+  links?: { label: string; href: string }[]
 }
 
 export const research: ResearchItem[] = [
+  {
+    title: "Is 4-Bit Quantization More Than Noise to a Chat Model's Safety Behaviour? Attributing Behavioural Shifts with Matched Perturbations",
+    status: "Preprint",
+    period: "2026",
+    collaborators: "Solo first-author paper",
+    summary:
+      "Most chat models on phones and laptops are 4-bit copies of the model that was safety-tested. In a pre-registered study of three small chat models, 4-bit quantization shifts refusal in opposite directions: Qwen2.5 continues prefilled harmful replies more often, while Llama-3.2 refuses more jailbreaks, including harmless requests phrased like one. Rebuilding each model with matched fake rounding errors (shuffled, Gaussian, mirrored and scaled) shows the shift follows the specific rounding error rather than its size, and that a perplexity check misses it.",
+    links: [
+      { label: "arXiv", href: "https://arxiv.org/abs/2611.22186" },
+      { label: "Code & labels", href: "https://github.com/egekaya1/qrefusal" },
+    ],
+  },
   {
     title: "Explainable AI for Cancer Care Navigation",
     status: "Manuscript in preparation",

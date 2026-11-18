@@ -43,7 +43,17 @@ export function About() {
           {news.map((item) => (
             <li key={item.text} className="flex flex-col sm:flex-row gap-1 sm:gap-6">
               <span className="font-mono text-sm text-primary shrink-0 sm:w-20">{item.date}</span>
-              <span className="text-muted-foreground leading-relaxed">{item.text}</span>
+              <span className="text-muted-foreground leading-relaxed">
+                {item.text}
+                {"href" in item && item.href && (
+                  <>
+                    {" "}
+                    <a href={item.href} target="_blank" rel="noreferrer" className="text-primary hover:underline underline-offset-4">
+                      Read it ↗
+                    </a>
+                  </>
+                )}
+              </span>
             </li>
           ))}
         </ul>
