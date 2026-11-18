@@ -16,6 +16,15 @@ export function Research() {
               <p className="font-display italic text-lg text-muted-foreground">{item.collaborators}</p>
             )}
             <p className="text-muted-foreground font-light leading-relaxed">{item.summary}</p>
+            {item.links && (
+              <div className="flex flex-wrap gap-4 pt-1">
+                {item.links.map((l) => (
+                  <a key={l.href} href={l.href} target="_blank" rel="noreferrer" className="font-mono text-sm text-primary hover:underline underline-offset-4">
+                    {l.label} ↗
+                  </a>
+                ))}
+              </div>
+            )}
           </li>
         ))}
       </ol>
