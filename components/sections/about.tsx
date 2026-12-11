@@ -6,9 +6,9 @@ export function About() {
     <Section id="about" title="About">
       <div className="space-y-5 text-lg text-muted-foreground font-light leading-relaxed">
         <p>
-          I&apos;m an M.Sc. student in Computer Science at UBC, supervised by{" "}
-          <span className="text-foreground">Prof. Cristina Conati</span> in the HCI-NLP Lab and working with{" "}
-          <span className="text-foreground">Dr. John-Jose Nunez</span> on human-centred AI for cancer care with BC Cancer.
+          I&apos;m an M.Sc. student in Computer Science at UBC in the{" "}
+          <span className="text-foreground">HCI-NLP Lab</span>, and a research assistant in the{" "}
+          <span className="text-foreground">Nunez Lab</span>, working on human-centred AI for cancer care.
         </p>
         <p>
           My research looks at what language models are doing internally and how their outputs should be explained to

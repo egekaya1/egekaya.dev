@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Cormorant } from "next/font/google";
 import "./globals.css";
+import { publications } from "@/lib/data";
 import { Analytics } from "@vercel/analytics/next"
 import { SpeedInsights } from "@vercel/speed-insights/next"
 import { ThemeProvider } from "next-themes"
@@ -26,7 +27,7 @@ const cormorant = Cormorant({
 
 const title = "Ege Kaya"
 const description =
-  "M.Sc. Computer Science student at UBC working on NLP interpretability, explainable and human-centred AI, and low-level systems engineering."
+  "M.Sc. Computer Science student at UBC working on NLP interpretability, AI safety, explainable and human-centred AI, and low-level systems engineering."
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://egekaya.dev"),
@@ -34,19 +35,17 @@ export const metadata: Metadata = {
   description,
   keywords: [
     "Ege Kaya",
-    "UBC",
+    "Ege Kaya UBC",
     "University of British Columbia",
-    "M.Sc. Computer Science",
-    "NLP",
-    "Interpretability",
+    "UBC HCI-NLP Lab",
+    "NLP interpretability",
+    "AI safety",
+    "LLM evaluation",
     "Explainable AI",
-    "Human-Centred AI",
-    "LLM Evaluation",
-    "Retrieval-Augmented Generation",
-    "Activation Patching",
+    "Human-AI interaction",
+    "Quantization",
     "Swift Concurrency",
     "Google Summer of Code",
-    "Systems Programming",
     "Politecnico di Torino",
   ],
   authors: [{ name: "Ege Kaya", url: "https://egekaya.dev" }],
@@ -88,8 +87,8 @@ export const metadata: Metadata = {
     images: ["/opengraph-image"],
   },
   icons: {
-    icon: [{ url: "/favicon.jpg", type: "image/jpeg" }],
-    apple: [{ url: "/favicon.jpg", type: "image/jpeg" }],
+    icon: [{ url: "/icon.png", type: "image/png", sizes: "96x96" }],
+    apple: [{ url: "/apple-icon.png", type: "image/png", sizes: "180x180" }],
   },
 };
 
@@ -98,20 +97,22 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const jsonLd = {
-    '@context': 'https://schema.org',
+  const person = {
     '@type': 'Person',
+    '@id': 'https://egekaya.dev/#person',
     name: 'Ege Kaya',
     url: 'https://egekaya.dev',
     image: 'https://egekaya.dev/hero-profile.webp',
-    jobTitle: 'Graduate Researcher, Computer Science',
+    jobTitle: 'M.Sc. Student, Computer Science',
     affiliation: {
       '@type': 'CollegeOrUniversity',
       name: 'University of British Columbia',
+      url: 'https://www.ubc.ca',
     },
     alumniOf: {
       '@type': 'CollegeOrUniversity',
       name: 'Politecnico di Torino',
+      url: 'https://www.polito.it',
     },
     address: {
       '@type': 'PostalAddress',
@@ -127,16 +128,34 @@ export default function RootLayout({
     knowsAbout: [
       'Natural Language Processing',
       'Interpretability',
+      'AI Safety',
+      'Evaluation of Language Models',
       'Explainable AI',
       'Human-Computer Interaction',
-      'Retrieval-Augmented Generation',
       'Systems Programming',
-      'C++',
-      'Swift',
-      'Python',
-      'PyTorch',
     ],
   }
+
+  // Only papers with a public link are described as articles.
+  const articles = publications
+    .filter((p) => p.links?.length)
+    .map((p) => ({
+      '@type': 'ScholarlyArticle',
+      headline: p.title,
+      name: p.title,
+      author: p.authors.filter((a) => a !== 'et al.').map((a) =>
+        a === person.name ? { '@id': person['@id'] } : { '@type': 'Person', name: a }
+      ),
+      datePublished: p.year,
+      url: p.links![0].href,
+      sameAs: p.links!.map((l) => l.href),
+    }))
+
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [person, ...articles],
+  }
+
 
   return (
     <html lang="en" suppressHydrationWarning>
