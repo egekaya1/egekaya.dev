@@ -18,7 +18,22 @@ export function Experience() {
               <span className="font-mono text-xs uppercase tracking-wider text-muted-foreground">{exp.period}</span>
             </div>
             <p className="font-display italic text-lg text-muted-foreground">
-              {exp.org} · {exp.place}
+              {exp.group && (
+                <>
+                  <a
+                    href={exp.group.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-primary hover:underline underline-offset-4"
+                  >
+                    {exp.group.label}
+                  </a>
+                  {", "}
+                </>
+              )}
+              {exp.org}
+              {" · "}
+              {exp.place}
               <span className="ml-2 not-italic font-mono text-[11px] uppercase tracking-wider text-primary/80">
                 {exp.kind}
               </span>

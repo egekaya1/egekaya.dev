@@ -4,7 +4,6 @@ export const profile = {
   name: "Ege Kaya",
   role: "M.Sc. Student, Computer Science",
   affiliation: "University of British Columbia",
-  labs: ["UBC HCI-NLP Lab", "Nunez Lab for Computational Mental Health and Cancer Care"],
   location: "Vancouver, BC",
   email: "egekaya360@gmail.com",
   links: {
@@ -14,86 +13,88 @@ export const profile = {
     cv: "/resume.pdf",
   },
   description:
-    "Ege Kaya is an M.Sc. Computer Science student at UBC working on NLP interpretability, explainable and human-centred AI, and low-level systems engineering.",
+    "Ege Kaya is an M.Sc. Computer Science student at UBC working on NLP interpretability, AI safety, explainable and human-centred AI, and low-level systems engineering.",
 }
 
 export const interests = [
-  "LLM analysis & interpretability",
-  "Hidden-state probing & activation patching",
+  "NLP interpretability & analysis",
   "Evaluation of language models",
-  "Retrieval-augmented generation",
+  "AI safety",
   "Explainable AI",
   "Human–AI interaction",
 ]
 
 export const news = [
   { date: "Nov 2026", text: "My first paper is out on arXiv: Is 4-Bit Quantization More Than Noise to a Chat Model's Safety Behaviour?", href: "https://arxiv.org/abs/2611.22186" },
-  { date: "Nov 2026", text: "Upcoming: stakeholder workshop on explainable cancer-care chatbots at the BC Cancer Summit (19 Nov)." },
-  { date: "Sep 2026", text: "Started my M.Sc. at UBC, supervised by Prof. Cristina Conati and working with Dr. John-Jose Nunez." },
+  { date: "Nov 2026", text: "Presented our work on explainable cancer-care chatbots at a 100-person stakeholder workshop I ran at the BC Cancer Summit (19 Nov), gathering feedback from patients, caregivers, clinicians, and researchers." },
+  { date: "Sep 2026", text: "Started my M.Sc. in Computer Science at UBC, joining the HCI-NLP Lab." },
   { date: "Sep 2026", text: "Graduated from Politecnico di Torino with a B.Sc. in Computer Engineering (101/110)." },
   { date: "Sep 2026", text: "Wrapped up Google Summer of Code on the Swift Concurrency runtime." },
 ]
 
-export type ResearchItem = {
+export type Publication = {
   title: string
-  status: string
-  period: string
-  collaborators?: string
+  /** Full author list in order; the site owner's name is highlighted. */
+  authors: string[]
+  venue: string
+  year: string
+  status: "Preprint" | "Manuscript" | "In preparation"
   summary: string
   links?: { label: string; href: string }[]
+  bibtex?: string
 }
 
-export const research: ResearchItem[] = [
+export const selfName = "Ege Kaya"
+
+export const publications: Publication[] = [
   {
     title: "Is 4-Bit Quantization More Than Noise to a Chat Model's Safety Behaviour? Attributing Behavioural Shifts with Matched Perturbations",
+    authors: ["Ege Kaya"],
+    venue: "arXiv preprint arXiv:2611.22186",
+    year: "2026",
     status: "Preprint",
-    period: "2026",
-    collaborators: "Solo first-author paper",
     summary:
       "Most chat models on phones and laptops are 4-bit copies of the model that was safety-tested. In a pre-registered study of three small chat models, 4-bit quantization shifts refusal in opposite directions: Qwen2.5 continues prefilled harmful replies more often, while Llama-3.2 refuses more jailbreaks, including harmless requests phrased like one. Rebuilding each model with matched fake rounding errors (shuffled, Gaussian, mirrored and scaled) shows the shift follows the specific rounding error rather than its size, and that a perplexity check misses it.",
     links: [
       { label: "arXiv", href: "https://arxiv.org/abs/2611.22186" },
+      { label: "PDF", href: "https://arxiv.org/pdf/2611.22186" },
       { label: "Code & labels", href: "https://github.com/egekaya1/qrefusal" },
     ],
+    bibtex: `@misc{kaya2026quantization,
+  title         = {Is 4-Bit Quantization More Than Noise to a Chat Model's Safety Behaviour? Attributing Behavioural Shifts with Matched Perturbations},
+  author        = {Kaya, Ege},
+  year          = {2026},
+  eprint        = {2611.22186},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/2611.22186}
+}`,
   },
   {
-    title: "Explainable AI for Cancer Care Navigation",
-    status: "Manuscript in preparation",
-    period: "2026 – present",
-    collaborators: "UBC × BC Cancer",
+    title: "Benign Context Erodes Prompt-Level Secrecy",
+    authors: ["Ege Kaya", "Finn Vamosi"],
+    venue: "Manuscript",
+    year: "2026",
+    status: "Manuscript",
     summary:
-      "What explanations should a cancer-navigation assistant give, and in what form? Informed by a 16-paper review of healthcare XAI, trust, empathy and personalised explanations, plus participant data from the BC Cancer Summit 2026. Compares why / how / no-explanation options, text, visual and conversational formats, and direct versus supportive-resource recommendations.",
+      "Can a language model keep information it has been told to withhold? Ordinary, benign conversation is enough to wear down prompt-level secrecy, with no adversarial attack needed. We use hidden-state probing and activation patching to study what changes inside the model.",
   },
   {
-    title: "LLM Forgetting: Hidden-State Probing and Activation Patching",
-    status: "In progress",
-    period: "2026 – present",
-    collaborators: "with Finn Vamosi",
-    summary:
-      "How do language models behave when instructed to forget information? We use hidden-state probing and activation patching to test how interventions at selected activations relate to later behaviour.",
-  },
-  {
-    title: "Subliminal Learning from Weight-Finetuned Teachers",
-    status: "In progress",
-    period: "2026 – present",
-    collaborators: "with Finn Vamosi, Erell Boutin and Zung Nguyen",
+    title: "An Empirical Analysis of Finetuned Teachers in Subliminal Learning",
+    authors: ["Ege Kaya", "Erell Boutin", "Zung Nguyen", "Finn Vamosi"],
+    venue: "Manuscript",
+    year: "2026",
+    status: "Manuscript",
     summary:
       "Can behavioural traits of a fine-tuned teacher model emerge in a student? We study how weight updates and LoRA configurations relate to that transfer.",
   },
   {
-    title: "Analysis of AI Usage in University-Level Lecturing",
-    status: "Public report",
-    period: "2026",
-    collaborators: "with Alp Kale and Bora Demirtola",
+    title: "What Do People Want Explained by an AI Cancer Care Navigator? Results of the Explainable AI Workshop, BC Cancer Summit 2026",
+    authors: ["Ege Kaya", "John-Jose Nunez", "et al."],
+    venue: "Manuscript in preparation",
+    year: "2026",
+    status: "In preparation",
     summary:
-      "Evaluated AI systems for lecturing and instructional-material generation, including a full Computer Architecture lecture.",
-  },
-  {
-    title: "AI-Based Anomaly Detection in Network Security",
-    status: "Course report",
-    period: "2026",
-    collaborators: "with Alp Kale and Demir Ege Bulte",
-    summary: "Investigated machine-learning approaches to detecting anomalous activity in network-security data.",
+      "What explanations should a cancer-navigation assistant give, and in what form? Draws on a review of healthcare XAI, trust and personalised explanations, and on participant data from the BC Cancer Summit 2026 workshop, comparing explanation types, text, visual and conversational formats, and direct versus supportive-resource recommendations.",
   },
 ]
 
@@ -103,20 +104,23 @@ export type ExperienceItem = {
   place: string
   period: string
   kind: "Research" | "Engineering"
+  /** Optional group within the organisation, linked next to it. */
+  group?: { label: string; href: string }
   points: string[]
 }
 
 export const experience: ExperienceItem[] = [
   {
     role: "Graduate Research Assistant",
-    org: "UBC & BC Cancer",
+    org: "UBC",
+    group: { label: "Nunez Lab", href: "https://nunez-comp-mental-health-cancer-care.github.io/" },
     place: "Vancouver, BC",
     period: "Sep 2026 – Present",
     kind: "Research",
     points: [
-      "Contribute to an LLM- and RAG-based cancer-care navigation assistant connecting users with oncology and supportive-care information.",
+      "Lead the explainability research for an LLM- and RAG-based cancer-care navigation assistant connecting users with oncology and supportive-care information, working with Dr. John-Jose Nunez.",
       "Study how recommendations should communicate evidence: why a recommendation was made, how it is grounded, and when to suggest further resources in sensitive situations.",
-      "Helped design a two-hour stakeholder workshop for the BC Cancer Summit combining hands-on chatbot sessions with round-table discussion among patients, caregivers, clinicians and researchers.",
+      "Designed and ran a two-hour stakeholder workshop at the BC Cancer Summit for about 100 attendees, presenting our work and gathering feedback through hands-on chatbot sessions and round-table discussion among patients, caregivers, clinicians and researchers.",
     ],
   },
   {
@@ -209,7 +213,7 @@ export const education = [
     place: "Vancouver, BC",
     period: "Sep 2026 – Jun 2028",
     details: [
-      "Supervised by Prof. Cristina Conati; also working with Dr. John-Jose Nunez.",
+      "Member of the HCI-NLP Lab.",
       "Coursework: Analysis of NLP Models, Open Questions in NLP, Machine Learning Theory, AI Evaluation, Reinforcement Learning, Human-Computer Interaction.",
     ],
   },
@@ -219,7 +223,7 @@ export const education = [
     place: "Turin, Italy",
     period: "Sep 2023 – Sep 2026",
     details: [
-      "GPA 3.7/4.0 (27.5/30), final mark 101/110. Full merit scholarship.",
+      "Average 91.7%, final mark 101/110 (91.8%). Full merit scholarship.",
       "Coursework: Computer Architecture, Algorithms and Data Structures, Operating Systems, Object-Oriented Programming, Programming Techniques, Computer Networks, Introduction to Databases, Introduction to Data Science and Visualization, Digital Electronics Design, Signal Analysis and Processing, Automatic Control, Cybersecurity and National Defence, Linear Algebra and Geometry, Mathematical Methods for Computer Science, Mathematical Analysis I and II.",
     ],
   },
