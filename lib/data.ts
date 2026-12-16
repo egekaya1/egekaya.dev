@@ -180,6 +180,12 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    title: "Virtual Staining: A Literature Review",
+    description: "Course review (CPSC 540, UBC) with Amin Abdolkhani and Gavin MacAulay of methods that predict costly multiplex protein images from routine H&E slides, covering GAN, diffusion and pathology foundation models.",
+    highlight: "Argues that better-paired training data explain more of recent progress than better models, and that headline metrics across papers are not comparable",
+    tags: ["Literature review", "Computational pathology", "Generative models"],
+  },
+  {
     title: "Gravitational Lens Detection",
     description: "ResNet-18 models for strong-lens detection under 100:1 class imbalance, for ML4SCI / DeepLense.",
     highlight: "0.9877 AUC · 96.9% sensitivity · 0.9919 AUC on substructure classification",
