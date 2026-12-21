@@ -1,33 +1,11 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Cormorant } from "next/font/google";
 import "./globals.css";
-import { publications } from "@/lib/data";
+import { profile, publications } from "@/lib/data";
 import { Analytics } from "@vercel/analytics/next"
 import { SpeedInsights } from "@vercel/speed-insights/next"
-import { ThemeProvider } from "next-themes"
-import { Navbar } from "@/components/navbar"
-import { Footer } from "@/components/footer"
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
-const cormorant = Cormorant({
-  variable: "--font-cormorant",
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-  style: ["normal", "italic"],
-});
 
 const title = "Ege Kaya"
-const description =
-  "M.Sc. Computer Science student at UBC working on NLP interpretability, AI safety, explainable and human-centred AI, and low-level systems engineering."
+const description = profile.description
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://egekaya.dev"),
@@ -161,31 +139,19 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <head>
         <script
+          dangerouslySetInnerHTML={{
+            __html: `try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`,
+          }}
+        />
+        <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} ${cormorant.variable} antialiased`}
-      >
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="system"
-          enableSystem
-        >
-          <a
-            href="#main"
-            className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-primary focus:text-primary-foreground focus:rounded-md focus:shadow-lg"
-          >
-            Skip to main content
-          </a>
-          <Analytics />
-          <SpeedInsights />
-          <div className="noise-overlay" />
-          <Navbar />
-          {children}
-          <Footer />
-        </ThemeProvider>
+      <body>
+        {children}
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );

@@ -18,16 +18,15 @@ export default async function Image() {
           flexDirection: 'column',
           alignItems: 'flex-start',
           justifyContent: 'center',
-          backgroundColor: '#F7F5F0', // warm cream
+          backgroundColor: '#FFFFFF',
           padding: '80px',
         }}
       >
         <div
           style={{
             fontSize: 84,
-            fontFamily: 'serif',
             fontWeight: 'normal',
-            color: '#38332E',
+            color: '#1B1B1B',
             marginBottom: 24,
             letterSpacing: '-0.02em',
           }}
@@ -38,27 +37,15 @@ export default async function Image() {
         <div
           style={{
             fontSize: 32,
-            color: '#78716C',
+            color: '#666666',
             marginBottom: 40,
             maxWidth: '800px',
             lineHeight: 1.4,
           }}
         >
-          M.Sc. Computer Science, University of British Columbia. NLP interpretability, explainable AI, and systems engineering.
+          M.Sc. student in Computer Science, University of British Columbia
         </div>
 
-        <div
-          style={{
-            display: 'flex',
-            gap: '16px',
-          }}
-        >
-          <span style={{ fontSize: 24, color: '#A8A29E', textTransform: 'uppercase', letterSpacing: '0.1em' }}>NLP</span>
-          <span style={{ fontSize: 24, color: '#A8A29E' }}>/</span>
-          <span style={{ fontSize: 24, color: '#A8A29E', textTransform: 'uppercase', letterSpacing: '0.1em' }}>XAI</span>
-          <span style={{ fontSize: 24, color: '#A8A29E' }}>/</span>
-          <span style={{ fontSize: 24, color: '#A8A29E', textTransform: 'uppercase', letterSpacing: '0.1em' }}>SYSTEMS</span>
-        </div>
       </div>
     ),
     {
