@@ -2,13 +2,10 @@
 
 Personal academic homepage of Ege Kaya. Live at [egekaya.dev](https://egekaya.dev).
 
-Next.js and plain CSS, one page.
+One static HTML page, no build step. Everything Vercel serves is in `public/`:
 
-- Content and page: `app/page.tsx` (news, papers, experience and projects are lists at the top)
-- Styles and light/dark colours: `app/globals.css`
-- CV: `public/resume.pdf`; link preview: `public/og.jpg` (a screenshot of the page header)
+- `index.html`: the whole page, including its CSS and the light/dark toggle
+- `resume.pdf`: the CV
+- `photo.webp`, `og.jpg` (link preview, a screenshot of the page header), icons, `robots.txt`, `sitemap.xml`
 
-```bash
-bun install
-bun dev     # http://localhost:3000
-```
+To preview locally: `python3 -m http.server -d public`, then open http://localhost:8000.
