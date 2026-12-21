@@ -1,18 +1,6 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  images: {
-    remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: 'github-profile-summary-cards.vercel.app',
-      },
-      {
-        protocol: 'https',
-        hostname: 'leetcode-stats.vercel.app',
-      },
-    ],
-  },
   async headers() {
     return [
       {
