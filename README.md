@@ -1,5 +1,5 @@
 # egekaya.dev
 
-Source for [egekaya.dev](https://egekaya.dev): a single static page in `public/`, served by Vercel.
+My homepage. I'm an M.Sc. student in Computer Science at UBC, working on interpretability and evaluation of language models.
 
-Preview locally with `python3 -m http.server -d public`.
+[egekaya.dev](https://egekaya.dev) · [CV](https://egekaya.dev/resume.pdf) · [Google Scholar](https://scholar.google.ca/citations?user=6oLyRogAAAAJ)
