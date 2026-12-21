@@ -4,9 +4,9 @@ Personal academic homepage of Ege Kaya. Live at [egekaya.dev](https://egekaya.de
 
 Next.js and plain CSS, one page.
 
-- Content: `lib/data.ts` (news, papers, experience, projects, education)
-- Page: `app/page.tsx`, styles: `app/globals.css`
-- CV: `public/resume.pdf` (replace the file to update it)
+- Content and page: `app/page.tsx` (news, papers, experience and projects are lists at the top)
+- Styles and light/dark colours: `app/globals.css`
+- CV: `public/resume.pdf`; link preview: `public/og.jpg` (a screenshot of the page header)
 
 ```bash
 bun install

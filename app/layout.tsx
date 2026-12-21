@@ -1,14 +1,15 @@
 import type { Metadata } from "next"
 import { Analytics } from "@vercel/analytics/next"
 import { SpeedInsights } from "@vercel/speed-insights/next"
-import { profile } from "@/lib/data"
 import "./globals.css"
+
+const description = "M.Sc. student in Computer Science at UBC, working on interpretability and evaluation of language models."
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://egekaya.dev"),
   title: "Ege Kaya",
-  description: profile.description,
-  openGraph: { title: "Ege Kaya", description: profile.description, url: "/", images: "/og.jpg" },
+  description,
+  openGraph: { title: "Ege Kaya", description, url: "/", images: "/og.jpg" },
   twitter: { card: "summary_large_image" },
   icons: { icon: "/icon.png", apple: "/apple-icon.png" },
 }
@@ -19,11 +20,14 @@ const person = {
   name: "Ege Kaya",
   url: "https://egekaya.dev",
   affiliation: { "@type": "CollegeOrUniversity", name: "University of British Columbia" },
-  sameAs: Object.values(profile.links).filter((l) => l.startsWith("http")),
+  sameAs: ["https://scholar.google.ca/citations?user=6oLyRogAAAAJ", "https://github.com/egekaya1", "https://www.linkedin.com/in/ege-kaya/"],
 }
 
-// Applies a saved light/dark choice before first paint.
-const themeScript = `try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`
+// Restores the saved light/dark choice before first paint, and handles the toggle.
+const themeScript = `var d=document.documentElement;try{d.dataset.theme=localStorage.theme||""}catch(e){}
+document.addEventListener("click",function(e){if(!e.target.closest(".theme-toggle"))return;
+var dark=d.dataset.theme?d.dataset.theme=="dark":matchMedia("(prefers-color-scheme: dark)").matches;
+d.dataset.theme=dark?"light":"dark";try{localStorage.theme=d.dataset.theme}catch(e){}})`
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
