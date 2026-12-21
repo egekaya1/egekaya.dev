@@ -10,7 +10,7 @@ export const profile = {
     linkedin: "https://www.linkedin.com/in/ege-kaya/",
   },
   description:
-    "M.Sc. student in Computer Science at UBC. Language model interpretability and evaluation, explainable AI.",
+    "M.Sc. student in Computer Science at UBC, working on interpretability and evaluation of language models.",
 }
 
 export const lastUpdated = "December 2026"
